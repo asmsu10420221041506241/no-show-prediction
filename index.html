@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>No-Show Risk Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">NS</span>
+      <div class="brand-text">
+        <div class="brand-name">No-Show Console</div>
+        <div class="brand-sub">Appointment risk triage</div>
+      </div>
+    </div>
+
+    <nav class="side-nav">
+      <div class="side-nav-item is-active">Intake &amp; predict</div>
+    </nav>
+
+    <div class="side-footnote">Random Forest classifier · trained locally</div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div>
+        <h1>Patient intake</h1>
+        <p class="topbar-sub">Enter appointment details to estimate no-show risk before the visit.</p>
+      </div>
+    </header>
+
+    <section class="grid">
+
+      <form class="card intake-card" id="predict-form">
+        <div class="card-title">
+          <span class="eyebrow">Appointment details</span>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Patient age</span>
+            <input type="number" name="age" min="0" max="115" value="35" required>
+          </label>
+          <label class="field">
+            <span>Gender</span>
+            <select name="gender">
+              <option value="F">Female</option>
+              <option value="M">Male</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Neighbourhood</span>
+            <select name="neighbourhood">
+              {% for n in neighbourhoods %}
+              <option value="{{ n }}">{{ n.title() }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <label class="field">
+            <span>Days between booking &amp; visit</span>
+            <input type="number" name="waiting_days" min="0" max="365" value="7" required>
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Handicap level (0&ndash;3)</span>
+            <input type="number" name="handicap" min="0" max="3" value="0" required>
+          </label>
+          <label class="field checkbox-field">
+            <span>SMS reminder sent</span>
+            <input type="checkbox" name="sms_received" checked>
+          </label>
+        </div>
+
+        <div class="card-title secondary">
+          <span class="eyebrow">Health &amp; assistance flags</span>
+        </div>
+
+        <div class="chip-row">
+          <label class="chip"><input type="checkbox" name="scholarship"><span>Welfare scholarship</span></label>
+          <label class="chip"><input type="checkbox" name="hypertension"><span>Hypertension</span></label>
+          <label class="chip"><input type="checkbox" name="diabetes"><span>Diabetes</span></label>
+          <label class="chip"><input type="checkbox" name="alcoholism"><span>Alcoholism</span></label>
+        </div>
+
+        <button type="submit" class="submit-btn">Estimate risk</button>
+      </form>
+
+      <div class="card result-card">
+        <div class="card-title">
+          <span class="eyebrow">Predicted risk</span>
+        </div>
+
+        <div class="gauge-wrap">
+          <svg viewBox="0 0 240 140" class="gauge">
+            <path d="M 20 120 A 100 100 0 0 1 220 120" class="gauge-track"></path>
+            <path d="M 20 120 A 100 100 0 0 1 220 120" class="gauge-fill" id="gauge-fill"></path>
+            <line x1="120" y1="120" x2="120" y2="35" id="gauge-needle" class="gauge-needle"></line>
+            <circle cx="120" cy="120" r="7" class="gauge-hub"></circle>
+          </svg>
+          <div class="gauge-readout">
+            <div class="gauge-prob" id="risk-prob">—</div>
+            <div class="gauge-level" id="risk-label">Fill the form and estimate</div>
+          </div>
+        </div>
+
+        <p class="result-hint" id="result-hint">
+          The gauge reflects the model's estimated probability that this patient will miss the appointment.
+        </p>
+      </div>
+
+    </section>
+  </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

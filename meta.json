@@ -1,0 +1,47 @@
+{
+  "feature_columns": [
+    "Age",
+    "Gender",
+    "Scholarship",
+    "Hypertension",
+    "Diabetes",
+    "Alcoholism",
+    "Handcap",
+    "SMS_received",
+    "WaitingDays",
+    "NeighbourhoodFreq"
+  ],
+  "neighbourhood_lookup": {
+    "NOVA PALESTINA": 0.0744,
+    "DA PENHA": 0.07405,
+    "MATA DA PRAIA": 0.07325,
+    "ANDORINHAS": 0.0724,
+    "SANTA MARTHA": 0.07175,
+    "TABUAZEIRO": 0.0716,
+    "PONTAL DE CAMBURI": 0.07135,
+    "JARDIM DA PENHA": 0.0711,
+    "CONQUISTA": 0.07105,
+    "SANTOS DUMONT": 0.0702,
+    "BENTO FERREIRA": 0.07005,
+    "REPUBLICA": 0.0698,
+    "SAO PEDRO": 0.0697,
+    "GOIABEIRAS": 0.0693
+  },
+  "default_neighbourhood_freq": 0.071225,
+  "neighbourhoods": [
+    "ANDORINHAS",
+    "BENTO FERREIRA",
+    "CONQUISTA",
+    "DA PENHA",
+    "GOIABEIRAS",
+    "JARDIM DA PENHA",
+    "MATA DA PRAIA",
+    "NOVA PALESTINA",
+    "PONTAL DE CAMBURI",
+    "REPUBLICA",
+    "SANTA MARTHA",
+    "SANTOS DUMONT",
+    "SAO PEDRO",
+    "TABUAZEIRO"
+  ]
+}
